@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deteksi Kesehatan Mental - SVM & Naive Bayes</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+      <a href="/" class="nav-brand">
+        <span class="brand-icon">🧠</span>
+        <span>MentalHealth<span class="accent">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Beranda</a>
+        <a href="/depression">Depresi</a>
+        <a href="/stress">Stres</a>
+        <a href="/stress-level">Level Stres</a>
+      </div>
+    </nav>
+
+    <main class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🎓 Skripsi Project</div>
+        <h1>Deteksi Kesehatan Mental</h1>
+        <p class="hero-subtitle">
+          Menggunakan <strong>Support Vector Machine (SVM)</strong> dan
+          <strong>Naive Bayes</strong>
+        </p>
+        <p class="hero-desc">
+          Sistem deteksi dini kesehatan mental berbasis machine learning yang
+          dapat menganalisis tingkat depresi dan stres berdasarkan data input
+          pengguna.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <a href="/depression" class="card card-depression">
+          <div class="card-icon">😔</div>
+          <h2>Deteksi Depresi</h2>
+          <p>
+            Analisis tingkat depresi berdasarkan faktor akademik, gaya hidup,
+            dan riwayat kesehatan.
+          </p>
+          <div class="card-meta">
+            <span class="badge">10 Parameter</span>
+            <span class="badge">Binary Classification</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+        <a href="/stress" class="card card-stress">
+          <div class="card-icon">😰</div>
+          <h2>Deteksi Tipe Stres</h2>
+          <p>
+            Identifikasi jenis stres: Eustress (positif), Distress (negatif),
+            atau Tidak Ada Stres.
+          </p>
+          <div class="card-meta">
+            <span class="badge">24 Parameter</span>
+            <span class="badge">Multi-class</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+
+        <a href="/stress-level" class="card card-level">
+          <div class="card-icon">📊</div>
+          <h2>Deteksi Level Stres</h2>
+          <p>
+            Ukur tingkat stres Anda: Rendah, Sedang, atau Tinggi berdasarkan 20
+            indikator.
+          </p>
+          <div class="card-meta">
+            <span class="badge">20 Parameter</span>
+            <span class="badge">3 Level</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="info-section">
+        <h3>Tentang Sistem</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">🤖</div>
+            <h4>Machine Learning</h4>
+            <p>Menggunakan algoritma SVM dan Naive Bayes untuk klasifikasi.</p>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📊</div>
+            <h4>3 Dataset</h4>
+            <p>Dilatih menggunakan 3 dataset kesehatan mental yang berbeda.</p>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⚡</div>
+            <h4>Real-time</h4>
+            <p>
+              Prediksi dilakukan secara real-time menggunakan model yang sudah
+              dilatih.
+            </p>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🔒</div>
+            <h4>Privasi</h4>
+            <p>Data input tidak disimpan dan hanya digunakan untuk prediksi.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        © 2026 Deteksi Kesehatan Mental — Skripsi Project | SVM & Naive Bayes
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Depresi - MentalHealthAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">🧠</span>
+            <span>MentalHealth<span class="accent">AI</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="/depression" class="active">Depresi</a>
+            <a href="/stress">Stres</a>
+            <a href="/stress-level">Level Stres</a>
+        </div>
+    </nav>
+
+    <main class="form-page">
+        <div class="form-header">
+            <div class="form-icon">😔</div>
+            <h1>Deteksi Depresi</h1>
+            <p>Isi formulir berikut untuk menganalisis tingkat depresi berdasarkan dataset Depression Student.</p>
+        </div>
+
+        <form class="prediction-form" action="/api/predict/depression" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="gender">Jenis Kelamin</label>
+                    <select name="gender" id="gender" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Male">Laki-laki (Male)</option>
+                        <option value="Female">Perempuan (Female)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Usia</label>
+                    <input type="number" name="age" id="age" min="15" max="50" placeholder="18-35" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="academic_pressure">Tekanan Akademik <span class="hint">(1-5)</span></label>
+                    <input type="number" name="academic_pressure" id="academic_pressure" min="1" max="5" step="0.1" placeholder="1.0 - 5.0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="study_satisfaction">Kepuasan Belajar <span class="hint">(1-5)</span></label>
+                    <input type="number" name="study_satisfaction" id="study_satisfaction" min="1" max="5" step="0.1" placeholder="1.0 - 5.0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sleep_duration">Durasi Tidur</label>
+                    <select name="sleep_duration" id="sleep_duration" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Less than 5 hours">Kurang dari 5 jam</option>
+                        <option value="5-6 hours">5-6 jam</option>
+                        <option value="7-8 hours">7-8 jam</option>
+                        <option value="More than 8 hours">Lebih dari 8 jam</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dietary_habits">Pola Makan</label>
+                    <select name="dietary_habits" id="dietary_habits" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Healthy">Sehat (Healthy)</option>
+                        <option value="Moderate">Sedang (Moderate)</option>
+                        <option value="Unhealthy">Tidak Sehat (Unhealthy)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="suicidal_thoughts">Pernah Berpikir Bunuh Diri?</label>
+                    <select name="suicidal_thoughts" id="suicidal_thoughts" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Yes">Ya</option>
+                        <option value="No">Tidak</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="study_hours">Jam Belajar per Hari</label>
+                    <input type="number" name="study_hours" id="study_hours" min="0" max="24" placeholder="0-12" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="financial_stress">Tekanan Finansial <span class="hint">(1-5)</span></label>
+                    <input type="number" name="financial_stress" id="financial_stress" min="1" max="5" placeholder="1 - 5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="family_history">Riwayat Gangguan Mental Keluarga</label>
+                    <select name="family_history" id="family_history" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Yes">Ya</option>
+                        <option value="No">Tidak</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="algorithm-selector">
+                <h3>Pilih Algoritma</h3>
+                <div class="algo-options">
+                    <label class="algo-option">
+                        <input type="radio" name="algorithm" value="svm" checked>
+                        <div class="algo-card">
+                            <strong>SVM</strong>
+                            <span>Support Vector Machine</span>
+                        </div>
+                    </label>
+                    <label class="algo-option">
+                        <input type="radio" name="algorithm" value="nb">
+                        <div class="algo-card">
+                            <strong>Naive Bayes</strong>
+                            <span>Gaussian NB</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <span>🔍</span> Analisis Sekarang
+            </button>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Deteksi Kesehatan Mental — Skripsi Project | SVM & Naive Bayes</p>
+    </footer>
+</body>
+</html>

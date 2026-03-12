@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Tipe Stres - MentalHealthAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">🧠</span>
+            <span>MentalHealth<span class="accent">AI</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="/depression">Depresi</a>
+            <a href="/stress" class="active">Stres</a>
+            <a href="/stress-level">Level Stres</a>
+        </div>
+    </nav>
+
+    <main class="form-page">
+        <div class="form-header">
+            <div class="form-icon">😰</div>
+            <h1>Deteksi Tipe Stres</h1>
+            <p>Jawab pertanyaan berikut dengan skala 1-5 untuk mengidentifikasi tipe stres Anda.</p>
+        </div>
+
+        <form class="prediction-form" action="/api/predict/stress" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Gender">Jenis Kelamin <span class="hint">(0=Perempuan, 1=Laki-laki)</span></label>
+                    <select name="Gender" id="Gender" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="0">Perempuan (0)</option>
+                        <option value="1">Laki-laki (1)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Age">Usia</label>
+                    <input type="number" name="Age" id="Age" min="14" max="100" placeholder="Usia Anda" required>
+                </div>
+            </div>
+
+            <h3 class="section-title">Pertanyaan Survei <span class="hint">(Skala 1-5)</span></h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Apakah Anda baru-baru ini mengalami stres?</label>
+                    <input type="number" name="Have you recently experienced stress in your life?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Detak jantung cepat/berdebar?</label>
+                    <input type="number" name="Have you noticed a rapid heartbeat or palpitations?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Mengalami kecemasan/ketegangan?</label>
+                    <input type="number" name="Have you been dealing with anxiety or tension recently?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Masalah tidur/sulit tidur?</label>
+                    <input type="number" name="Do you face any sleep problems or difficulties falling asleep?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kecemasan/ketegangan (2)?</label>
+                    <input type="number" name="Have you been dealing with anxiety or tension recently?.1" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Sering sakit kepala?</label>
+                    <input type="number" name="Have you been getting headaches more often than usual?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Mudah teriritasi?</label>
+                    <input type="number" name="Do you get irritated easily?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Sulit berkonsentrasi pada tugas akademik?</label>
+                    <input type="number" name="Do you have trouble concentrating on your academic tasks?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Perasaan sedih/suasana hati rendah?</label>
+                    <input type="number" name="Have you been feeling sadness or low mood?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Mengalami penyakit/masalah kesehatan?</label>
+                    <input type="number" name="Have you been experiencing any illness or health issues?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Sering merasa kesepian/terisolasi?</label>
+                    <input type="number" name="Do you often feel lonely or isolated?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kewalahan dengan beban akademik?</label>
+                    <input type="number" name="Do you feel overwhelmed with your academic workload?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kompetisi dengan teman mempengaruhi Anda?</label>
+                    <input type="number" name="Are you in competition with your peers, and does it affect you?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Hubungan sering menyebabkan stres?</label>
+                    <input type="number" name="Do you find that your relationship often causes you stress?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kesulitan dengan dosen/instruktur?</label>
+                    <input type="number" name="Are you facing any difficulties with your professors or instructors?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Lingkungan kerja tidak menyenangkan?</label>
+                    <input type="number" name="Is your working environment unpleasant or stressful?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Sulit menemukan waktu untuk relaksasi?</label>
+                    <input type="number" name="Do you struggle to find time for relaxation and leisure activities?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Lingkungan kos/rumah bermasalah?</label>
+                    <input type="number" name="Is your hostel or home environment causing you difficulties?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kurang percaya diri pada performa akademik?</label>
+                    <input type="number" name="Do you lack confidence in your academic performance?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kurang yakin dengan pilihan jurusan?</label>
+                    <input type="number" name="Do you lack confidence in your choice of academic subjects?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Kegiatan akademik & ekstrakurikuler konflik?</label>
+                    <input type="number" name="Academic and extracurricular activities conflicting for you?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Rajin menghadiri kelas?</label>
+                    <input type="number" name="Do you attend classes regularly?" min="1" max="5" placeholder="1-5" required>
+                </div>
+                <div class="form-group">
+                    <label>Berat badan naik/turun?</label>
+                    <input type="number" name="Have you gained/lost weight?" min="1" max="5" placeholder="1-5" required>
+                </div>
+            </div>
+
+            <div class="algorithm-selector">
+                <h3>Pilih Algoritma</h3>
+                <div class="algo-options">
+                    <label class="algo-option">
+                        <input type="radio" name="algorithm" value="svm" checked>
+                        <div class="algo-card">
+                            <strong>SVM</strong>
+                            <span>Support Vector Machine</span>
+                        </div>
+                    </label>
+                    <label class="algo-option">
+                        <input type="radio" name="algorithm" value="nb">
+                        <div class="algo-card">
+                            <strong>Naive Bayes</strong>
+                            <span>Gaussian NB</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <span>🔍</span> Analisis Sekarang
+            </button>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Deteksi Kesehatan Mental — Skripsi Project | SVM & Naive Bayes</p>
+    </footer>
+</body>
+</html>

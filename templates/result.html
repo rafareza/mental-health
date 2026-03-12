@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Prediksi - MentalHealthAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">🧠</span>
+            <span>MentalHealth<span class="accent">AI</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="/depression">Depresi</a>
+            <a href="/stress">Stres</a>
+            <a href="/stress-level">Level Stres</a>
+        </div>
+    </nav>
+
+    <main class="result-page">
+        <div class="result-container">
+            {% if error %}
+            <div class="result-card result-error">
+                <div class="result-icon">⚠️</div>
+                <h1>Terjadi Kesalahan</h1>
+                <p class="error-msg">{{ error }}</p>
+                <a href="/" class="btn-back">← Kembali ke Beranda</a>
+            </div>
+            {% else %}
+            <div class="result-card result-{{ result_class }}">
+                <div class="result-badge">{{ test_type }}</div>
+
+                <div class="result-icon-large">
+                    {% if result_class == 'danger' %}
+                        ⚠️
+                    {% elif result_class == 'warning' %}
+                        ⚡
+                    {% else %}
+                        ✅
+                    {% endif %}
+                </div>
+
+                <h1 class="result-title">{{ result }}</h1>
+                <p class="result-description">{{ result_desc }}</p>
+
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Algoritma</span>
+                        <span class="detail-value">{{ algorithm }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Tingkat Keyakinan</span>
+                        <span class="detail-value confidence-value">{{ confidence }}</span>
+                    </div>
+                </div>
+
+                {% if probabilities %}
+                <div class="probability-section">
+                    <h3>Distribusi Probabilitas</h3>
+                    <div class="prob-bars">
+                        {% for i in range(probabilities|length) %}
+                        <div class="prob-item">
+                            <div class="prob-label">{{ labels[i] if i < labels|length else 'Class ' ~ i }}</div>
+                            <div class="prob-bar-wrapper">
+                                <div class="prob-bar" style="width: {{ (probabilities[i] * 100)|round(1) }}%">
+                                    {{ (probabilities[i] * 100)|round(1) }}%
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="result-disclaimer">
+                    <p>⚠️ <strong>Disclaimer:</strong> Hasil ini hanya berdasarkan model machine learning dan bukan diagnosis medis. Silakan konsultasikan dengan profesional kesehatan mental untuk evaluasi lebih lanjut.</p>
+                </div>
+
+                <div class="result-actions">
+                    <a href="/" class="btn-back">← Kembali ke Beranda</a>
+                    <button onclick="window.history.back()" class="btn-retry">🔄 Coba Lagi</button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Deteksi Kesehatan Mental — Skripsi Project | SVM & Naive Bayes</p>
+    </footer>
+</body>
+</html>
